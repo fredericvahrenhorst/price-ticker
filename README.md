@@ -57,7 +57,7 @@ Open [http://localhost:3000](http://localhost:3000). Sign in at `/login`. The pa
 
 Restart the dev server and the worker after a change to `.env`. The app reads the language at startup.
 
-`pnpm test` checks the price parser, selectors, private addresses, images, history, and chart axis. `pnpm lint` checks the source.
+`pnpm test` checks the price parser, selectors, private addresses, images, history, the chart axis, and the Browserless request. `pnpm lint` checks the source.
 
 ## Environment variables
 
@@ -73,6 +73,7 @@ Nuxt reads its own values only when the name starts with `NUXT_`. Compose theref
 | `NUXT_PUBLIC_LANG` | `de` or `en`. Default `de`. Used for the interface, API messages, and mail. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Outgoing mail. Leave them empty to keep alarms on screen. Also set the same names with a `NUXT_` prefix. |
 | `NOTIFICATION_EMAIL` | Recipient. Also set `NUXT_NOTIFICATION_EMAIL`. |
+| `BROWSERLESS_TOKEN` | Optional. The worker calls Browserless Smart Scrape only after HTTP and Chrome fail. Empty keeps every check local. Compose passes it to the worker. |
 
 ## What the interface does
 
@@ -151,12 +152,13 @@ Compose does not start while `ADMIN_PASSWORD` or `NUXT_SESSION_PASSWORD` is miss
 
 ## Scraper
 
-Two steps, and no external service:
+HTTP and Chrome run first. Browserless is only the fallback:
 
 1. HTTP reads the selector from the first HTML response.
-2. Google Chrome through Playwright when the mode is `browser`, or when `auto` finds no price. `auto` switches to the browser on HTTP 403, 503, or a Cloudflare page.
+2. Google Chrome through Playwright when the mode is `browser`, or when `auto` finds no price. `auto` switches to the browser on HTTP 403, 503, or a Cloudflare page. Mode `http` does not open Chrome.
+3. When `BROWSERLESS_TOKEN` is set and that local result has no price, the worker asks Browserless Smart Scrape for the rendered HTML and reads the same selector. No token means the check stops after the local result.
 
-The worker launches the installed Chrome (`channel: 'chrome'`), not the Chromium build shipped with Playwright. Locally that is the Chrome on the machine. The worker image installs `google-chrome-stable` on amd64. On arm64 it installs Debian Chromium, because Google Chrome publishes no arm64 package, and the worker uses that binary. `pnpm exec playwright install` is not required. If the headless check stays on a bot page, the same check opens one visible window and closes it afterwards. Without a display the source stays blocked.
+The worker launches the installed Chrome (`channel: 'chrome'`), not the Chromium build shipped with Playwright. Locally that is the Chrome on the machine. The worker image installs `google-chrome-stable` on amd64. On arm64 it installs Debian Chromium, because Google Chrome publishes no arm64 package, and the worker uses that binary. `pnpm exec playwright install` is not required. If the headless check stays on a bot page, the same check opens one visible window and closes it afterwards. Without a display that window fails and, when a token is set, the Browserless call still runs.
 
 Selector kinds:
 
@@ -172,7 +174,7 @@ Three public pages of the same article, checked on 8 December 2026, are examples
 - backmarket: attribute `data-qa` = `productpage-product-price`. Plain HTTP is blocked.
 - swappie: class contains `ModelPrice-`. Plain HTTP is blocked.
 
-Further pages use the same fields. There is no code per domain. Login walls, variant clicks, and a stealth plugin are not built in. If Chrome fails, the error is stored on the source.
+Further pages use the same fields. There is no code per domain. Login walls, variant clicks, and a stealth plugin are not built in. The stored result is the Browserless check when a token is set and the local check missed. Otherwise the local error stays on the source.
 
 Only `http` and `https`. Loopback, private networks, link-local, and metadata addresses are rejected, including after a redirect. The minimum interval is 15 minutes.
 
@@ -207,7 +209,7 @@ Limits: 20 sources per product, interval 15 to 10080 minutes, at most 24 mails p
 | Price in cents | `lib/price.js` |
 | Build a selector | `lib/selector.js` |
 | Reject private addresses | `lib/ssrf.js` |
-| HTTP, then Chrome | `lib/scrape.js`, `lib/browser.js` |
+| HTTP, then Chrome, then Browserless | `lib/scrape.js`, `lib/browser.js`, `lib/browserless.js` |
 | Alarm and daily limit | `lib/alarm.js` |
 | The long-running check loop | `worker/index.js` |
 | SMTP | `lib/mail.js`, values from the environment |
@@ -265,7 +267,7 @@ This repository can be public. Real secrets must not go with it.
 - `docker-compose.yaml` sets passwords and SMTP only through `${...}`.
 - `node_modules`, `.nuxt`, `.output`, and `.data` stay local.
 - Do not commit real mailboxes, personal product lists, saved shop HTML, or screenshots of a real mailbox.
-- Logs do not print passwords or SMTP credentials.
+- Logs do not print passwords, SMTP credentials, or the Browserless token.
 
 ## License
 

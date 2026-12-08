@@ -45,6 +45,7 @@ services:
       SMTP_PASS: ${SMTP_PASS:-}
       SMTP_FROM: ${SMTP_FROM:-}
       NOTIFICATION_EMAIL: ${NOTIFICATION_EMAIL:-}
+      BROWSERLESS_TOKEN: ${BROWSERLESS_TOKEN:-}
     depends_on:
       mongo:
         condition: service_healthy
