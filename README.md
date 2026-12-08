@@ -117,7 +117,7 @@ Inside the container `NODE_ENV=production`. The app exits if the environment sti
 docker compose up --build
 ```
 
-The app listens on port `3000`. The worker has no port. Mongo stays on the Compose network at `mongo:27017`, publishes no port, and stores data in the volume `pricealarm-mongo`.
+Local `docker compose` also loads `docker-compose.override.yaml` and publishes the app on port `3000`. Coolify uses only `docker-compose.yaml`, so the app is reached through the proxy and does not bind port `3000` on the host. The worker has no port. Mongo stays on the Compose network at `mongo:27017`, publishes no port, and stores data in the volume `pricealarm-mongo`.
 
 The worker is a long-running Node process. Compose starts it and brings it back after a crash (`restart: unless-stopped`). The host does not need a cron job. After deploy the worker checks due sources on its own.
 
