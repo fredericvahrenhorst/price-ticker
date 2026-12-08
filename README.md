@@ -156,7 +156,7 @@ Two steps, and no external service:
 1. HTTP reads the selector from the first HTML response.
 2. Google Chrome through Playwright when the mode is `browser`, or when `auto` finds no price. `auto` switches to the browser on HTTP 403, 503, or a Cloudflare page.
 
-The worker launches the installed Chrome (`channel: 'chrome'`), not the Chromium build shipped with Playwright. Locally that is the Chrome on the machine. The worker image installs `google-chrome-stable`. `pnpm exec playwright install` is not required. If the headless check stays on a bot page, the same check opens one visible window and closes it afterwards. Without a display the source stays blocked.
+The worker launches the installed Chrome (`channel: 'chrome'`), not the Chromium build shipped with Playwright. Locally that is the Chrome on the machine. The worker image installs `google-chrome-stable` on amd64. On arm64 it installs Debian Chromium, because Google Chrome publishes no arm64 package, and the worker uses that binary. `pnpm exec playwright install` is not required. If the headless check stays on a bot page, the same check opens one visible window and closes it afterwards. Without a display the source stays blocked.
 
 Selector kinds:
 

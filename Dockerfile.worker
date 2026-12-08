@@ -1,11 +1,20 @@
 FROM node:20-bookworm
 WORKDIR /app
+ARG TARGETARCH
 RUN apt-get update \
     && apt-get install -y --no-install-recommends wget gnupg ca-certificates \
-    && wget -q -O- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg \
-    && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends google-chrome-stable \
+    && arch="${TARGETARCH:-$(dpkg --print-architecture)}" \
+    && if [ "$arch" = "arm64" ]; then \
+        apt-get install -y --no-install-recommends chromium \
+        && if [ -x /usr/bin/chromium ]; then echo /usr/bin/chromium > /etc/price-alarm-browser; \
+           elif [ -x /usr/bin/chromium-browser ]; then echo /usr/bin/chromium-browser > /etc/price-alarm-browser; \
+           else echo "chromium binary missing" >&2; exit 1; fi; \
+    else \
+        wget -q -O- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg \
+        && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
+        && apt-get update \
+        && apt-get install -y --no-install-recommends google-chrome-stable; \
+    fi \
     && rm -rf /var/lib/apt/lists/*
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
