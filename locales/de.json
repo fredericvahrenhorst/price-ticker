@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "title": "Preisalarm",
+    "overview": "Übersicht",
+    "loginTitle": "Anmeldung"
+  },
+  "nav": {
+    "overview": "Übersicht",
+    "settings": "Einstellungen",
+    "logout": "Abmelden",
+    "tagline": "Preise prüfen, Alarm nur wenn er fällig ist"
+  },
+  "login": {
+    "intro": "Die Seite und die Schnittstelle verlangen das Passwort aus der Umgebung.",
+    "password": "Passwort",
+    "submit": "Anmelden"
+  },
+  "overview": {
+    "title": "Produkte",
+    "intro": "Jedes Produkt kann mehrere Seiten haben. Der Worker prüft sie von selbst.",
+    "empty": "Noch keine Produkte. Leg das erste ohne Vorlage an.",
+    "noMatch": "Kein Produkt passt auf diesen Filter.",
+    "sources": "0 Quellen | {count} Quelle | {count} Quellen",
+    "add": "Produkt anlegen",
+    "cancel": "Abbrechen",
+    "next": "Nächste Prüfung",
+    "last": "Zuletzt",
+    "noPrice": "Noch kein Preis",
+    "filters": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "alarm": "Unter Ziel",
+      "error": "Fehler"
+    }
+  },
+  "product": {
+    "name": "Name",
+    "notes": "Notizen",
+    "currency": "Währung",
+    "interval": "Intervall in Minuten",
+    "intervalHint": "Mindestens 15 Minuten. Eine Quelle kann das überschreiben.",
+    "target": "Zielpreis",
+    "targetHint": "Leer lassen, wenn kein Alarm gelten soll. Beispiel: 999,00",
+    "notifyOnChange": "Mail bei Preisänderung",
+    "active": "Aktiv",
+    "save": "Speichern",
+    "create": "Anlegen",
+    "delete": "Produkt löschen",
+    "confirmDelete": "Produkt und alle Quellen löschen?",
+    "view": "Ansicht",
+    "edit": "Bearbeiten",
+    "check": "Jetzt prüfen",
+    "paused": "Pausiert",
+    "below": "Unter dem Zielpreis",
+    "above": "Über dem Zielpreis",
+    "noTarget": "Kein Zielpreis",
+    "mails": "Mails heute: {count} von {limit}",
+    "from": "ab {price}",
+    "offers": "0 Angebote | {count} Angebot | {count} Angebote",
+    "otherCurrency": "Andere Währung, zählt nicht zum günstigsten Preis"
+  },
+  "source": {
+    "title": "Seiten",
+    "add": "Seite hinzufügen",
+    "empty": "Noch keine Seite. URL und Selektor gehören zu dieser Quelle, nicht zu einem festen Shop.",
+    "label": "Bezeichnung",
+    "url": "Adresse",
+    "match": "Selektor-Art",
+    "selectorKey": "Selektor",
+    "selectorValue": "Attributwert",
+    "read": "Preis lesen aus",
+    "readAttribute": "Attributname",
+    "mode": "Abruf",
+    "interval": "Eigenes Intervall in Minuten",
+    "intervalHint": "Leer lassen, dann gilt das Intervall des Produkts.",
+    "currency": "Abweichende Währung",
+    "currencyHint": "Leer lassen, dann gilt die Währung des Produkts.",
+    "active": "Aktiv",
+    "save": "Quelle speichern",
+    "create": "Quelle anlegen",
+    "edit": "Bearbeiten",
+    "close": "Schließen",
+    "delete": "Quelle löschen",
+    "confirmDelete": "Diese Quelle löschen?",
+    "check": "Diese Quelle prüfen",
+    "visit": "Zur Seite",
+    "cheapest": "Günstigster Preis",
+    "raw": "Gelesener Text",
+    "delta": "Änderung",
+    "next": "Nächste Prüfung",
+    "help": "Attribut, zum Beispiel data-cy und product-price-container. Klasse enthält nur den festen Teil, zum Beispiel ModelPrice-. CSS ist ein freier Selektor.",
+    "matches": {
+      "attribute": "Attribut",
+      "classContains": "Klasse enthält",
+      "css": "CSS-Selektor"
+    },
+    "reads": {
+      "text": "Text",
+      "attribute": "Attributwert"
+    },
+    "modes": {
+      "auto": "Automatisch",
+      "http": "Nur HTTP",
+      "browser": "Browser"
+    }
+  },
+  "chart": {
+    "title": "Preisentwicklung",
+    "hint": "Linie ist der tägliche Tiefstpreis. Weitere Linien sind einzelne Anbieter.",
+    "empty": "Noch zu wenig Preise für einen Verlauf.",
+    "cheapest": "Günstigster",
+    "today": "Heute",
+    "week": "Woche",
+    "hintToday": "Linie ist der günstigste Stand im Tagesverlauf. Weitere Linien sind einzelne Anbieter.",
+    "month": "1M",
+    "quarter": "3M",
+    "half": "6M"
+  },
+  "history": {
+    "title": "Verlauf",
+    "empty": "Noch keine Prüfung.",
+    "when": "Zeit",
+    "source": "Quelle",
+    "price": "Preis",
+    "status": "Status",
+    "mode": "Weg"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "intro": "Das Login-Passwort steht in der Umgebung und wird hier nicht geändert.",
+    "mailLimit": "Preis-Mails pro Produkt und Tag",
+    "mailHint": "0 schaltet den Versand aus. Der Zähler gilt pro Produkt, der Tag ist Europe/Berlin.",
+    "save": "Speichern",
+    "smtpOn": "SMTP ist gesetzt.",
+    "smtpOff": "SMTP ist nicht gesetzt. Alarme bleiben in der Oberfläche.",
+    "test": "Testmail senden"
+  },
+  "toast": {
+    "productCreated": {
+      "title": "Produkt angelegt",
+      "text": "Der Worker prüft es, sobald Quellen da sind."
+    },
+    "productSaved": {
+      "title": "Gespeichert",
+      "text": "Die Angaben gelten ab der nächsten Prüfung."
+    },
+    "productDeleted": {
+      "title": "Produkt gelöscht",
+      "text": "Es wird nicht mehr geprüft."
+    },
+    "productQueued": {
+      "title": "Prüfung vorgemerkt",
+      "text": "Der Worker liest alle Quellen beim nächsten Lauf. Die Preise erscheinen danach hier."
+    },
+    "sourceCreated": {
+      "title": "Quelle angelegt",
+      "text": "Der Worker prüft sie beim nächsten Lauf."
+    },
+    "sourceSaved": {
+      "title": "Quelle gespeichert",
+      "text": "Der nächste Abruf nutzt die neuen Angaben."
+    },
+    "sourceDeleted": {
+      "title": "Quelle gelöscht",
+      "text": "Sie wird nicht mehr geprüft."
+    },
+    "sourceQueued": {
+      "title": "Prüfung vorgemerkt",
+      "text": "Der Worker liest diese Quelle beim nächsten Lauf. Der Preis erscheint danach hier."
+    },
+    "settingsSaved": {
+      "title": "Gespeichert",
+      "text": "Das Mail-Limit gilt ab der nächsten Alarm-Mail."
+    },
+    "mailSent": {
+      "title": "Testmail ist raus",
+      "text": "Sie sollte gleich im Postfach ankommen."
+    },
+    "signedIn": {
+      "title": "Angemeldet",
+      "text": "Die Übersicht zeigt die Produkte."
+    },
+    "signedOut": {
+      "title": "Abgemeldet",
+      "text": "Zum Weiterarbeiten ist das Passwort nötig."
+    }
+  },
+  "worker": {
+    "late": "Der Worker hat die fällige Prüfung noch nicht übernommen."
+  },
+  "status": {
+    "ok": "OK",
+    "error": "Fehler"
+  },
+  "mail": {
+    "subject": "Preisalarm: {name}",
+    "reasonLine": "Anlass: {reason}",
+    "product": "Produkt: {name}",
+    "source": "Quelle: {label}",
+    "previous": "Vorher: {price}",
+    "current": "Jetzt: {price}",
+    "target": "Ziel: {price}",
+    "testSubject": "Preisalarm Test",
+    "testBody": "Die Testmail aus den Einstellungen ist angekommen.",
+    "reason": {
+      "target": "Zielpreis erreicht",
+      "change": "Preis geändert"
+    }
+  },
+  "errors": {
+    "failed": "Das hat nicht geklappt.",
+    "badInput": "Die Eingabe ist ungültig.",
+    "unauthorized": "Anmeldung nötig.",
+    "loginFailed": "Das Passwort stimmt nicht.",
+    "rateLimit": "Zu viele Versuche. Warte eine Minute.",
+    "badOrigin": "Die Anfrage wurde abgelehnt.",
+    "rejected": "Die Anfrage wurde abgelehnt.",
+    "notFound": "Nicht gefunden.",
+    "badPrice": "Der Preis ist keine Zahl.",
+    "badUrl": "Die Adresse ist nicht erlaubt.",
+    "network": "Die Adresse ist nicht erreichbar.",
+    "sourceLimit": "Ein Produkt hat höchstens 20 Quellen.",
+    "paused": "Pausierte Produkte und Quellen werden nicht geprüft.",
+    "smtpMissing": "SMTP ist nicht gesetzt.",
+    "smtpFailed": "Die Mail ist nicht rausgegangen.",
+    "scrape": {
+      "blocked": "Die Seite hat den Abruf blockiert.",
+      "selector": "Der Selektor hat nichts getroffen.",
+      "price": "Im Treffer stand keine Zahl.",
+      "timeout": "Die Seite hat zu lange gebraucht.",
+      "browser": "Der Browser ist nicht gestartet.",
+      "network": "Die Seite ist nicht erreichbar.",
+      "ssrf": "Die Adresse ist nicht erlaubt."
+    }
+  }
+}

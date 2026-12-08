@@ -1,0 +1,14 @@
+---
+description: Keep the repository safe to publish
+alwaysApply: true
+---
+
+# Public repository
+
+This repository may be public. Secrets, real mailboxes and personal product lists stay out of git. That applies to every file, not only `.env`.
+
+`.env` is gitignored. `.env.example` keeps placeholders only: `change-me`, `replace-with-at-least-32-characters`, empty SMTP fields. Production rejects those passwords and the Docker build placeholder.
+
+`docker-compose.yaml` reads secrets through `${...}` and has no real default password. Logs do not print passwords, SMTP credentials or the session secret.
+
+Do not commit saved shop HTML, seed watchlists, or screenshots that show a real mailbox. Example selectors in the README stay short.

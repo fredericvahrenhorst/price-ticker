@@ -1,0 +1,16 @@
+---
+description: Code style and where logic belongs in price-alarm
+alwaysApply: true
+---
+
+# Conventions
+
+Source and comments are English. The interface is German or English from `locales/de.json` and `locales/en.json`, same keys. There is no language switcher. `NUXT_PUBLIC_LANG` chooses the language.
+
+In `.js` and `.vue` files, no TypeScript. Four spaces, semicolons, no space before function parentheses.
+
+Nuxt auto-imports `server/utils`. Do not import those helpers again unless the name collides. Shared code that the worker also runs lives in `lib/` and must not call Nuxt helpers.
+
+Do not add a package for something the standard library or the existing stack already does. Playwright, Cheerio and Nodemailer are the scraper and mail dependencies.
+
+The login password is `ADMIN_PASSWORD` from the environment. Do not store a second password in Mongo. `NUXT_SESSION_PASSWORD` only signs the session cookie.

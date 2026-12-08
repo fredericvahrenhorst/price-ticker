@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "title": "Price alarm",
+    "overview": "Overview",
+    "loginTitle": "Sign in"
+  },
+  "nav": {
+    "overview": "Overview",
+    "settings": "Settings",
+    "logout": "Sign out",
+    "tagline": "Check prices, mail only when it is due"
+  },
+  "login": {
+    "intro": "The pages and the API require the password from the environment.",
+    "password": "Password",
+    "submit": "Sign in"
+  },
+  "overview": {
+    "title": "Products",
+    "intro": "Each product can have several pages. The worker checks them on its own.",
+    "empty": "No products yet. Add the first one without a template.",
+    "noMatch": "No product matches this filter.",
+    "sources": "0 sources | {count} source | {count} sources",
+    "add": "Add product",
+    "cancel": "Cancel",
+    "next": "Next check",
+    "last": "Last check",
+    "noPrice": "No price yet",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "alarm": "Below target",
+      "error": "Errors"
+    }
+  },
+  "product": {
+    "name": "Name",
+    "notes": "Notes",
+    "currency": "Currency",
+    "interval": "Interval in minutes",
+    "intervalHint": "At least 15 minutes. A source can override it.",
+    "target": "Target price",
+    "targetHint": "Leave empty when no alarm should apply. Example: 999.00",
+    "notifyOnChange": "Mail when the price changes",
+    "active": "Active",
+    "save": "Save",
+    "create": "Create",
+    "delete": "Delete product",
+    "confirmDelete": "Delete this product and all of its sources?",
+    "view": "View",
+    "edit": "Edit",
+    "check": "Check now",
+    "paused": "Paused",
+    "below": "Below the target",
+    "above": "Above the target",
+    "noTarget": "No target",
+    "mails": "Mails today: {count} of {limit}",
+    "from": "from {price}",
+    "offers": "0 offers | {count} offer | {count} offers",
+    "otherCurrency": "Other currency, not part of the cheapest price"
+  },
+  "source": {
+    "title": "Pages",
+    "add": "Add page",
+    "empty": "No page yet. The URL and selector belong to this source, not to a fixed shop.",
+    "label": "Label",
+    "url": "Address",
+    "match": "Selector kind",
+    "selectorKey": "Selector",
+    "selectorValue": "Attribute value",
+    "read": "Read the price from",
+    "readAttribute": "Attribute name",
+    "mode": "Fetch",
+    "interval": "Own interval in minutes",
+    "intervalHint": "Leave empty to use the product interval.",
+    "currency": "Different currency",
+    "currencyHint": "Leave empty to use the product currency.",
+    "active": "Active",
+    "save": "Save source",
+    "create": "Add source",
+    "edit": "Edit",
+    "close": "Close",
+    "delete": "Delete source",
+    "confirmDelete": "Delete this source?",
+    "check": "Check this source",
+    "visit": "Open page",
+    "cheapest": "Lowest price",
+    "raw": "Read text",
+    "delta": "Change",
+    "next": "Next check",
+    "help": "Attribute, for example data-cy and product-price-container. Class contains only the stable part, for example ModelPrice-. CSS is a free selector.",
+    "matches": {
+      "attribute": "Attribute",
+      "classContains": "Class contains",
+      "css": "CSS selector"
+    },
+    "reads": {
+      "text": "Text",
+      "attribute": "Attribute value"
+    },
+    "modes": {
+      "auto": "Automatic",
+      "http": "HTTP only",
+      "browser": "Browser"
+    }
+  },
+  "chart": {
+    "title": "Price history",
+    "hint": "The line is the lowest price each day. Extra lines are single shops.",
+    "empty": "Not enough prices for a chart yet.",
+    "cheapest": "Lowest",
+    "today": "Today",
+    "week": "Week",
+    "hintToday": "The line is the lowest price through the day. Extra lines are single shops.",
+    "month": "1M",
+    "quarter": "3M",
+    "half": "6M"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No checks yet.",
+    "when": "Time",
+    "source": "Source",
+    "price": "Price",
+    "status": "Status",
+    "mode": "Path"
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "The login password lives in the environment and is not changed here.",
+    "mailLimit": "Price mails per product and day",
+    "mailHint": "0 turns sending off. The counter is per product. The day is Europe/Berlin.",
+    "save": "Save",
+    "smtpOn": "SMTP is set.",
+    "smtpOff": "SMTP is not set. Alarms stay on screen.",
+    "test": "Send test mail"
+  },
+  "toast": {
+    "productCreated": {
+      "title": "Product added",
+      "text": "The worker checks it once sources exist."
+    },
+    "productSaved": {
+      "title": "Saved",
+      "text": "The details apply from the next check."
+    },
+    "productDeleted": {
+      "title": "Product deleted",
+      "text": "It will not be checked anymore."
+    },
+    "productQueued": {
+      "title": "Check queued",
+      "text": "The worker reads every source on its next run. The prices show up here afterwards."
+    },
+    "sourceCreated": {
+      "title": "Source added",
+      "text": "The worker checks it on the next run."
+    },
+    "sourceSaved": {
+      "title": "Source saved",
+      "text": "The next fetch uses the new details."
+    },
+    "sourceDeleted": {
+      "title": "Source deleted",
+      "text": "It will not be checked anymore."
+    },
+    "sourceQueued": {
+      "title": "Check queued",
+      "text": "The worker reads this source on its next run. The price shows up here afterwards."
+    },
+    "settingsSaved": {
+      "title": "Saved",
+      "text": "The mail limit applies from the next alarm mail."
+    },
+    "mailSent": {
+      "title": "Test mail sent",
+      "text": "It should arrive in the inbox shortly."
+    },
+    "signedIn": {
+      "title": "Signed in",
+      "text": "The overview shows the products."
+    },
+    "signedOut": {
+      "title": "Signed out",
+      "text": "The password is required to continue."
+    }
+  },
+  "worker": {
+    "late": "The worker has not picked up the due check yet."
+  },
+  "status": {
+    "ok": "OK",
+    "error": "Error"
+  },
+  "mail": {
+    "subject": "Price alarm: {name}",
+    "reasonLine": "Reason: {reason}",
+    "product": "Product: {name}",
+    "source": "Source: {label}",
+    "previous": "Previous: {price}",
+    "current": "Now: {price}",
+    "target": "Target: {price}",
+    "testSubject": "Price alarm test",
+    "testBody": "The test mail from settings arrived.",
+    "reason": {
+      "target": "Target price reached",
+      "change": "Price changed"
+    }
+  },
+  "errors": {
+    "failed": "That did not work.",
+    "badInput": "The input is invalid.",
+    "unauthorized": "Sign-in required.",
+    "loginFailed": "The password does not match.",
+    "rateLimit": "Too many attempts. Wait a minute.",
+    "badOrigin": "The request was rejected.",
+    "rejected": "The request was rejected.",
+    "notFound": "Not found.",
+    "badPrice": "The price is not a number.",
+    "badUrl": "The address is not allowed.",
+    "network": "The address cannot be reached.",
+    "sourceLimit": "A product has at most 20 sources.",
+    "paused": "Paused products and sources are not checked.",
+    "smtpMissing": "SMTP is not set.",
+    "smtpFailed": "The mail was not sent.",
+    "scrape": {
+      "blocked": "The page blocked the fetch.",
+      "selector": "The selector matched nothing.",
+      "price": "The match had no number.",
+      "timeout": "The page took too long.",
+      "browser": "The browser did not start.",
+      "network": "The page cannot be reached.",
+      "ssrf": "The address is not allowed."
+    }
+  }
+}

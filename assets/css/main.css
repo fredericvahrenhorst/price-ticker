@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-500.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-700.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-700.css";
+
+/* Local woff2 only. The browser does not call Google. */
+@theme static {
+    --font-sans: "Source Sans 3", sans-serif;
+    --font-display: "Fraunces", serif;
+
+    --color-signal-50: #fbf6f1;
+    --color-signal-100: #f6e8da;
+    --color-signal-200: #ecd0b4;
+    --color-signal-300: #dfb084;
+    --color-signal-400: #c98452;
+    --color-signal-500: #9c4318;
+    --color-signal-600: #853714;
+    --color-signal-700: #6c2d12;
+    --color-signal-800: #562510;
+    --color-signal-900: #3d1a0c;
+    --color-signal-950: #241006;
+}
+
+/*
+ * Warm paper desk: cream page, white cards, copper signal.
+ * Light mode uses shade 500 for buttons, so that step stays dark enough for white type.
+ */
+:root,
+.light {
+    color-scheme: light;
+    --ui-bg: #f6f1e8;
+    --ui-bg-muted: #efe6d8;
+    --ui-bg-elevated: #fffdf8;
+    --ui-bg-accented: #e7dccb;
+    --ui-border: #e3d5c3;
+    --ui-border-muted: #eadfce;
+    --ui-border-accented: #d4c4ae;
+    --ui-text: #4a3f34;
+    --ui-text-highlighted: #2c241c;
+    --ui-text-toned: #6b5c4d;
+    --ui-text-muted: #7d6d5d;
+    --ui-text-dimmed: #9a8b7a;
+    --ui-radius: 0.75rem;
+}
+
+h1,
+h2,
+.font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+}

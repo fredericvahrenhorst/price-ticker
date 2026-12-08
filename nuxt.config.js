@@ -1,0 +1,110 @@
+import { fileURLToPath } from 'node:url';
+
+const libDir = fileURLToPath(new URL('./lib', import.meta.url));
+
+// Nuxt config. Secrets come from the environment, not from this file.
+export default defineNuxtConfig({
+    alias: {
+        '#price-lib': libDir,
+    },
+    nitro: {
+        alias: {
+            '#price-lib': libDir,
+        },
+    },
+    compatibilityDate: '2025-07-15',
+    devtools: { enabled: true },
+    modules: ['@nuxt/icon', '@nuxt/ui', 'nuxt-auth-utils'],
+    css: ['~/assets/css/main.css'],
+    ui: {
+        fonts: false,
+    },
+    icon: {
+        mode: 'svg',
+        provider: 'server',
+        fallbackToApi: false,
+        serverBundle: {
+            collections: ['ph'],
+        },
+        clientBundle: {
+            icons: [
+                'ph:bell-ringing',
+                'ph:squares-four',
+                'ph:gear',
+                'ph:sign-out',
+                'ph:arrow-left',
+                'ph:arrow-right',
+                'ph:check',
+                'ph:caret-double-left',
+                'ph:caret-double-right',
+                'ph:caret-down',
+                'ph:caret-left',
+                'ph:caret-right',
+                'ph:caret-up',
+                'ph:x',
+                'ph:dots-three',
+                'ph:arrow-up-right',
+                'ph:file',
+                'ph:folder',
+                'ph:folder-open',
+                'ph:circle-notch',
+                'ph:minus',
+                'ph:plus',
+                'ph:magnifying-glass',
+                'ph:upload-simple',
+                'ph:eye',
+                'ph:pencil-simple',
+                'ph:arrows-clockwise',
+                'ph:trend-down',
+                'ph:trend-up',
+                'ph:pause',
+                'ph:envelope',
+                'ph:warning',
+                'ph:warning-circle',
+                'ph:trash',
+                'ph:floppy-disk',
+                'ph:clock-counter-clockwise',
+                'ph:globe',
+                'ph:clock',
+                'ph:check-circle',
+                'ph:envelope-simple',
+                'ph:paper-plane-tilt',
+                'ph:lock',
+                'ph:sign-in',
+            ],
+            sizeLimitKb: 256,
+        },
+    },
+    colorMode: {
+        preference: 'light',
+        fallback: 'light',
+        classSuffix: '',
+        storageKey: 'price-alarm-appearance',
+    },
+    runtimeConfig: {
+        mongodbUri: '',
+        mongodbDb: '',
+        adminPassword: '',
+        smtpHost: '',
+        smtpPort: '',
+        smtpUser: '',
+        smtpPass: '',
+        smtpFrom: '',
+        notificationEmail: '',
+        session: {
+            maxAge: 60 * 60 * 12,
+            password: '',
+        },
+        public: {
+            baseUrl: 'http://localhost:3000',
+            lang: 'de',
+        },
+    },
+    app: {
+        head: {
+            title: 'Preisalarm',
+            meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+            link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+        },
+    },
+});
