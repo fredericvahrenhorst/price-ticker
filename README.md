@@ -269,6 +269,3 @@ This repository can be public. Real secrets must not go with it.
 - Do not commit real mailboxes, personal product lists, saved shop HTML, or screenshots of a real mailbox.
 - Logs do not print passwords, SMTP credentials, or the Browserless token.
 
-## License
-
-Public repository. This guide is enough to run your own instance. The repository does not include an open-source license.
