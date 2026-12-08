@@ -156,7 +156,7 @@ HTTP and Chrome run first. Browserless is only the fallback:
 
 1. HTTP reads the selector from the first HTML response.
 2. Google Chrome through Playwright when the mode is `browser`, or when `auto` finds no price. `auto` switches to the browser on HTTP 403, 503, or a Cloudflare page. Mode `http` does not open Chrome.
-3. When `BROWSERLESS_TOKEN` is set and that local result has no price, the worker asks Browserless Smart Scrape for the rendered HTML and reads the same selector. No token means the check stops after the local result.
+3. When `BROWSERLESS_TOKEN` is set and that local result has no price, the worker asks Browserless Smart Scrape for the rendered HTML. The request waits until the same selector is visible, then the worker reads it. No token means the check stops after the local result.
 
 The worker launches the installed Chrome (`channel: 'chrome'`), not the Chromium build shipped with Playwright. Locally that is the Chrome on the machine. The worker image installs `google-chrome-stable` on amd64. On arm64 it installs Debian Chromium, because Google Chrome publishes no arm64 package, and the worker uses that binary. `pnpm exec playwright install` is not required. If the headless check stays on a bot page, the same check opens one visible window and closes it afterwards. Without a display that window fails and, when a token is set, the Browserless call still runs.
 
