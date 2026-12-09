@@ -5,13 +5,13 @@ alwaysApply: true
 
 # Scraper
 
-There is no shop module. A source is a URL plus a selector the user typed. When `BROWSERLESS_TOKEN` is set, a failed local check calls Browserless Smart Scrape. Without the token, the worker never calls it.
+There is no shop module. A source is a URL plus a selector the user typed. When `ZENROWS_API_KEY` is set, a failed local check calls ZenRows. Without the key, the worker never calls it.
 
 Selector kinds are `attribute`, `classContains` and `css`. Hashed class lists are not stored. `classContains` keeps the stable fragment, for example `ModelPrice-`, and becomes `[class*="ModelPrice-"]`.
 
 `read` is `text` or `attribute`. The first match wins. If it has no number, that source fails. Other sources of the same product continue.
 
-Fetch order: HTTP and Cheerio first. Playwright with installed Google Chrome (`channel: 'chrome'`) only when the mode is `browser`, or `auto` got a block, a Cloudflare challenge, or no selector match. On arm64, where Google Chrome has no package, the worker image uses Debian Chromium through `CHROME_PATH`. If that headless check stays blocked, retry the same check once in a visible window and close it afterwards. Browserless runs only after that local result failed, and that request waits until the source selector is visible. Do not add a stealth plugin.
+Fetch order: HTTP and Cheerio first. Playwright with installed Google Chrome (`channel: 'chrome'`) only when the mode is `browser`, or `auto` got a block, a Cloudflare challenge, or no selector match. On arm64, where Google Chrome has no package, the worker image uses Debian Chromium through `CHROME_PATH`. If that headless check stays blocked, retry the same check once in a visible window and close it afterwards. ZenRows runs only after that local result failed, with `mode=auto` and a German exit. Do not add a stealth plugin.
 
 Only `http` and `https`. Reject loopback, private, link-local and metadata addresses, including after redirects. One check at a time. Minimum interval is 15 minutes.
 
