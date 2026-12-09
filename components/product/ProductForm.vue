@@ -14,7 +14,6 @@ const notes = ref(props.initial.notes || '');
 const currency = ref(props.initial.currency || 'EUR');
 const intervalMinutes = ref(props.initial.intervalMinutes || 360);
 const targetPrice = ref(props.initial.targetPriceCents == null ? '' : priceInput(props.initial.targetPriceCents));
-const notifyOnChange = ref(Boolean(props.initial.notifyOnChange));
 const active = ref(props.initial.active !== false);
 
 function submit() {
@@ -24,7 +23,6 @@ function submit() {
         currency: currency.value,
         intervalMinutes: Number(intervalMinutes.value),
         targetPrice: targetPrice.value,
-        notifyOnChange: notifyOnChange.value,
         active: active.value,
     });
 }
@@ -49,7 +47,6 @@ function submit() {
         <UFormField :label="t('product.target')" :description="t('product.targetHint')">
             <UInput v-model="targetPrice" class="w-full" />
         </UFormField>
-        <USwitch v-model="notifyOnChange" :label="t('product.notifyOnChange')" />
         <USwitch v-model="active" :label="t('product.active')" />
         <UButton type="submit" icon="i-ph-floppy-disk" :loading="pending">
             {{ submitLabel }}

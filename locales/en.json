@@ -41,7 +41,6 @@
     "intervalHint": "At least 15 minutes. A source can override it.",
     "target": "Target price",
     "targetHint": "Leave empty when no alarm should apply. Example: 999.00",
-    "notifyOnChange": "Mail when the price changes",
     "active": "Active",
     "save": "Save",
     "create": "Create",

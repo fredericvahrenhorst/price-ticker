@@ -1,6 +1,6 @@
 # Price alarm
 
-Watch prices on pages you choose. A product has several sources. Each source is a URL plus a selector. A worker checks due sources on its own and can send mail when the price reaches a target or when a price changes.
+Watch prices on pages you choose. A product has several sources. Each source is a URL plus a selector. A worker checks due sources on its own and can send mail when the lowest price reaches the target.
 
 Built with Nuxt 3, Vue 3, JavaScript, Tailwind CSS, Nuxt UI, Pinia, and MongoDB. Meant for Docker hosting through Coolify. The browser runs only in the worker.
 
@@ -87,7 +87,7 @@ Every page except `/login` requires the session. The API requires the same sessi
 
 ### Product
 
-- Name, notes, currency, interval, optional target price, optional mail on price change, and pause.
+- Name, notes, currency, interval, optional target price, and pause.
 - "Mails today" against the limit from Settings.
 - "Check now" queues every active source. The worker picks them up.
 - Sources with their own selector, fetch mode, optional interval, and optional currency.
@@ -180,7 +180,7 @@ Only `http` and `https`. Loopback, private networks, link-local, and metadata ad
 
 Prices are stored as cents. The parser accepts `1.299,00 €`, `€ 12.99`, `1,299.00`, `999 €`, `12,99`, `ab 19,99`, and `from 19.99`.
 
-Mail goes out when the lowest successful price in the product currency falls to the target or below it, or when mail on price change is on and a price actually changes. While the price stays under the target, a second target mail is not sent. Both reasons share the daily limit per product. The day is Europe/Berlin. When the limit is reached, or SMTP is empty, the price is still saved.
+Mail goes out when the lowest successful price in the product currency falls to the target or below it. A rise, or a drop that stays above the target, does not send mail. While the price stays under the target, a second mail is not sent. The day is Europe/Berlin, and the daily limit still applies. When the limit is reached, or SMTP is empty, the price is still saved.
 
 ## Data model (MongoDB)
 

@@ -41,7 +41,6 @@
     "intervalHint": "Mindestens 15 Minuten. Eine Quelle kann das überschreiben.",
     "target": "Zielpreis",
     "targetHint": "Leer lassen, wenn kein Alarm gelten soll. Beispiel: 999,00",
-    "notifyOnChange": "Mail bei Preisänderung",
     "active": "Aktiv",
     "save": "Speichern",
     "create": "Anlegen",
